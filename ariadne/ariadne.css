@@ -952,7 +952,8 @@
   margin-bottom: 8px;
 }
 
-.install .cmd + .cmd {
+.install .cmd + .cmd,
+.update .cmd + .cmd {
   margin-top: 8px;
 }
 
@@ -1184,3 +1185,29 @@
     grid-row: auto;
   }
 }
+
+/* Update card under the install steps */
+
+.install + .update {
+  margin-top: 16px;
+}
+
+.update h3 {
+  margin-top: 0;
+}
+
+.hero-update {
+  margin: 16px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.hero-update a {
+  font-weight: 600;
+}
+
+#update {
+  scroll-margin-top: 88px;
+}
+
+.hero-update code {white-space:nowrap}

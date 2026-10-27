@@ -1,4 +1,4 @@
-// Generated from real Ariadne 0.2.0 output: `ariadne check --format json` on the samples,
+// Generated from real Ariadne 0.2.1 output: `ariadne check --format json` on the samples,
 // and a recorded Claude Code turn (the block message and the refactor are verbatim).
 window.ARIADNE_DATA = {
  "samples": [

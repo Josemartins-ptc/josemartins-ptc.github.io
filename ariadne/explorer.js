@@ -173,7 +173,7 @@
       const go = () => {
         select(Number(tr.dataset.fn));
         const block = codeEl.querySelector(`.fn-block[data-fn="${tr.dataset.fn}"]`);
-        if (block) block.scrollIntoView({ block: "nearest", behavior: reduced() ? "auto" : "smooth" });
+        if (block) reveal(block, !reduced());
       };
       tr.addEventListener("click", go);
       tr.addEventListener("keydown", (event) => {
@@ -255,6 +255,18 @@
     renderVerdict(false);
   };
 
+  // Brings `el` into view inside the code panel only. The page itself never scrolls, so a
+  // visitor reading another section, or following a link, is never pulled back here.
+  const reveal = (el, smooth) => {
+    const box = codeEl.closest(".code-scroll") || codeEl;
+    const outer = box.getBoundingClientRect();
+    const inner = el.getBoundingClientRect();
+    let delta = 0;
+    if (inner.top < outer.top) delta = inner.top - outer.top;
+    else if (inner.bottom > outer.bottom) delta = Math.min(inner.top - outer.top, inner.bottom - outer.bottom);
+    if (delta) box.scrollBy({ top: delta, behavior: smooth ? "smooth" : "auto" });
+  };
+
   // ---- Playing the count, function after function
 
   const wait = (ms, token) =>
@@ -266,7 +278,7 @@
     renderMeters();
     const f = fns()[i];
     const block = codeEl.querySelector(`.fn-block[data-fn="${i}"]`);
-    if (block) block.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    if (block) reveal(block, !reduced());
     let cyc = 1;
     let cog = 0;
     let deepest = 0;
@@ -285,7 +297,7 @@
       const row = block && block.querySelector(`.code-line[data-line="${inc.line}"]`);
       if (row) {
         row.classList.add("hot");
-        row.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        reveal(row, !reduced());
         const badge = row.querySelector(`.badge[data-k="${k}"]`);
         if (badge) badge.classList.add("on");
       }

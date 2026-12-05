@@ -5,7 +5,7 @@
   <script>document.documentElement.classList.add("js")</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>noshio — tools for building with AI agents</title>
-  <meta name="description" content="noshio makes small, dependable developer tools for working with AI coding agents. First up: Ariadne, a complexity guard for Claude Code.">
+  <meta name="description" content="noshio makes small, dependable developer tools for working with AI coding agents: Ariadne, a complexity guard for Claude Code, and Orrery, a panel that shows every Claude Code session at a glance.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/site.css?v=f9d03f396f">
   <style>
@@ -182,6 +182,7 @@
       <nav class="site-nav" aria-label="Main">
         <a href="#products" class="hide-sm">Products</a>
         <a href="ariadne/">Ariadne</a>
+        <a href="orrery/">Orrery</a>
         <a href="https://github.com/Josemartins-ptc" class="hide-sm">GitHub</a>
         <button class="theme-toggle" type="button" data-theme-toggle></button>
       </nav>
@@ -195,15 +196,15 @@
       </svg>
       <div class="wrap">
         <span class="eyebrow reveal">noshio · developer tools</span>
-        <h1 class="reveal" data-delay="1">Small tools that keep <em>AI-written code</em> easy to live with.</h1>
+        <h1 class="reveal" data-delay="1">Small tools for working <em>alongside AI agents</em>.</h1>
         <p class="lead reveal" data-delay="2">
-          AI agents write code fast. noshio makes the guard rails: dependable, deterministic tools
-          that plug into the agent's own loop, so problems are fixed while the agent still has the
-          context, not weeks later in review.
+          AI agents write code fast, and you often have several at work at once. noshio makes
+          dependable, deterministic tools that plug into the agent's own loop: one keeps the code it
+          writes simple, one shows you what every session is doing.
         </p>
         <div class="hero-actions reveal" data-delay="3">
           <a class="btn primary" href="ariadne/">Meet Ariadne</a>
-          <a class="btn" href="#products">All products</a>
+          <a class="btn" href="orrery/">Meet Orrery</a>
         </div>
       </div>
     </section>
@@ -238,7 +239,28 @@
             <span class="go">Learn more <span aria-hidden="true">→</span></span>
           </a>
 
-          <div class="card upcoming reveal" data-delay="1">
+          <a class="card product reveal" href="orrery/" data-tilt data-delay="1">
+            <div class="product-top">
+              <img src="orrery/logo.svg" alt="" width="56" height="56">
+              <div>
+                <h3>Orrery</h3>
+                <span class="tag">Desktop app · v0.3.2</span>
+              </div>
+            </div>
+            <p>
+              Every Claude Code session on your machine, in one small window: what each is doing,
+              its conversation, its agents and the files it changed. It notifies you when one
+              needs you.
+            </p>
+            <div class="chips">
+              <span class="chip">macOS</span>
+              <span class="chip">Linux</span>
+              <span class="chip">Homebrew</span>
+            </div>
+            <span class="go">Learn more <span aria-hidden="true">→</span></span>
+          </a>
+
+          <div class="card upcoming reveal" data-delay="2">
             <svg viewBox="0 0 48 48" fill="none" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 5" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M24 16v16M16 24h16" stroke-dasharray="none"/></svg>
             <strong>More on the way</strong>
             <span>New tools land here as they ship.</span>
@@ -277,7 +299,7 @@
   <footer class="site-footer">
     <div class="wrap">
       <span>© <span data-year>2026</span> noshio</span>
-      <span><a href="ariadne/">Ariadne</a> · <a href="https://github.com/Josemartins-ptc">GitHub</a></span>
+      <span><a href="ariadne/">Ariadne</a> · <a href="orrery/">Orrery</a> · <a href="https://github.com/Josemartins-ptc">GitHub</a></span>
     </div>
   </footer>
 

@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>document.documentElement.classList.add("js")</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orrery — every Claude Code session, at a glance</title>
+  <meta name="description" content="Orrery is a small native panel for macOS and Linux that shows every Claude Code session on your machine: what each one is doing, its conversation, its agents and the files it changed. It tells you when one needs you.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css?v=f9d03f396f">
+  <link rel="stylesheet" href="orrery.css?v=fb0e373e6b">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="../" aria-label="noshio home">
+        <svg viewBox="0 0 32 32" fill="none" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path class="spool" d="M23.4 9.6A9.5 9.5 0 1 0 25.5 16"/><path class="tail" d="M25.5 16H30"/></svg>
+        noshio
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="#demo" class="hide-sm">Demo</a>
+        <a href="#tour" class="hide-sm">Tour</a>
+        <a href="#notifications" class="hide-sm">Notifications</a>
+        <a href="#install">Install</a>
+        <a href="https://github.com/Josemartins-ptc/homebrew-tap" class="hide-sm">GitHub</a>
+        <button class="theme-toggle" type="button" data-theme-toggle></button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <span class="eyebrow reveal">Desktop app for Claude Code · v0.3.2</span>
+          <h1 class="reveal" data-delay="1"><svg class="logo" viewBox="0 0 22 22" aria-hidden="true"><defs><mask id="hero-gap"><rect width="22" height="22" fill="#fff"/><circle cx="17.9" cy="8.2" r="3.2" fill="#000"/></mask></defs><circle class="logo-body" cx="11" cy="11" r="3"/><ellipse class="logo-orbit" cx="11" cy="11" rx="9.2" ry="4.3" transform="rotate(-25 11 11)" mask="url(#hero-gap)"/><g class="logo-spin"><circle class="logo-planet" cx="16.07" cy="5.55" r="2.5"/></g></svg>Orrery</h1>
+          <p class="tagline reveal" data-delay="1">Every Claude Code session, <em>at a glance</em>.</p>
+          <p class="lead reveal" data-delay="2">
+            Running Claude in five terminals? Orrery is one small window that shows them all: what
+            each session is doing right now, your conversation with it, the agents it started and
+            the files it changed. When one needs you, it says so.
+          </p>
+          <div class="cmd reveal" data-delay="3">
+            <code>brew install josemartins-ptc/tap/orrery</code>
+            <button class="copy" type="button" data-copy="brew install josemartins-ptc/tap/orrery">Copy</button>
+          </div>
+          <div class="hero-links reveal" data-delay="4">
+            <a class="btn primary" href="#install">Install</a>
+            <a class="btn" href="#demo">Watch it work</a>
+          </div>
+          <p class="hero-update reveal" data-delay="4">macOS (Apple silicon and Intel) and Linux. No account, no server: it reads a log on your machine.</p>
+        </div>
+        <figure class="hero-shot reveal" data-delay="2">
+          <img src="shots/conversation.webp" width="1000" height="700"
+               alt="The Orrery window: six Claude Code sessions on the left with coloured status lights, and the selected session's conversation on the right.">
+        </figure>
+      </div>
+    </section>
+
+    <!-- Why -->
+    <section class="section-tight">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Why</span>
+          <h2>Five sessions, five terminals, one of them is stuck.</h2>
+          <p class="lead">
+            Claude works for minutes at a time, so you start another one. Then another. Soon one is
+            waiting for a permission in a tab you can't see, and another has been running the same
+            command for ten minutes. Orrery is the view across all of them.
+          </p>
+        </div>
+        <div class="problem">
+          <div class="card reveal">
+            <div class="big">1 window</div>
+            <p>Every session on the machine, waiting ones first, each with a status light and what it is doing right now.</p>
+          </div>
+          <div class="card reveal" data-delay="1">
+            <div class="big">~6 s</div>
+            <p>How long a permission prompt waits before Orrery notifies you: answer straight away and you're never bothered.</p>
+          </div>
+          <div class="card reveal" data-delay="2">
+            <div class="big">0</div>
+            <p>Network calls. Claude Code's own hooks write a log on your disk; Orrery reads it. Nothing leaves the machine.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Demo -->
+    <section id="demo">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Watch a minute</span>
+          <h2>Claude needs you. You know right away.</h2>
+          <p class="lead">
+            A replay with made-up sessions. A session stops for a permission, the tray icon turns
+            amber, a notification comes in, and one click from the menu bar takes you to it. Then
+            see what its agents were asked, and every file it changed.
+          </p>
+        </div>
+        <div class="demo reveal">
+          <div class="demo-bar">
+            <div class="demo-steps" id="demo-steps" aria-hidden="true">
+              <span class="chip"><span class="dot"></span>Sessions at work</span>
+              <span class="chip"><span class="dot"></span>One needs you</span>
+              <span class="chip"><span class="dot"></span>Notification</span>
+              <span class="chip"><span class="dot"></span>Open from the tray</span>
+              <span class="chip"><span class="dot"></span>Back to work</span>
+              <span class="chip"><span class="dot"></span>Agents</span>
+              <span class="chip"><span class="dot"></span>Files &amp; git diff</span>
+            </div>
+            <span class="demo-controls">
+              <button class="btn" type="button" id="demo-toggle">Pause</button>
+              <button class="btn" type="button" id="demo-replay">Replay</button>
+            </span>
+          </div>
+          <div class="stage-box">
+            <div class="stage" id="stage" role="img" aria-label="Animated replica of Orrery: a session starts waiting for a permission, a notification appears, and the tray menu opens that session. Then its Agents tab shows an agent's prompt and report, and its Files tab shows the changed files and a git diff.">
+              <div class="menubar">
+                <span class="mb-apple"></span>
+                <span class="mb-app">Terminal</span>
+                <span class="mb-right">
+                  <span class="mb-tray" id="tray"><svg viewBox="0 0 22 22" aria-hidden="true"><defs><mask id="tray-gap"><rect width="22" height="22" fill="#fff"/><circle cx="17.9" cy="8.2" r="3.2" fill="#000"/></mask></defs><circle cx="11" cy="11" r="3"/><ellipse cx="11" cy="11" rx="9.2" ry="4.3" transform="rotate(-25 11 11)" fill="none" stroke-width="1.6" mask="url(#tray-gap)"/><circle class="tray-planet" cx="16.07" cy="5.55" r="2.5"/></svg><b id="tray-count"></b></span>
+                  <span class="mb-clock">Fri 14:46</span>
+                </span>
+              </div>
+              <div class="app">
+                <div class="app-head">
+                  <strong>Orrery</strong><span class="mono">v0.3.2</span><span id="app-counts"></span>
+                  <span class="app-buttons"><span class="pill">🔔 on</span><span class="pill">Clear finished</span></span>
+                </div>
+                <div class="app-body">
+                  <div class="list">
+                    <div class="search">Search prompts, replies, agents</div>
+                    <div id="rows"></div>
+                  </div>
+                  <div class="pane" id="pane"></div>
+                </div>
+              </div>
+              <div class="toast" id="toast">
+                <span class="toast-icon" aria-hidden="true">&gt;_</span>
+                <span class="toast-text"><b>checkout-web</b><span>Claude needs your permission to use Bash</span></span>
+                <span class="toast-time">now</span>
+              </div>
+              <div class="traymenu" id="traymenu">
+                <div class="tm-item" data-item="0"><i class="dot waiting"></i>checkout-web — waiting: Claude needs your permission…</div>
+                <div class="tm-item"><i class="dot hollow"></i>weather-api — busy</div>
+                <div class="tm-item"><i class="dot hollow"></i>mobile-app — long-running — check terminal</div>
+                <div class="tm-item"><i class="dot hollow"></i>infra — busy</div>
+                <hr>
+                <div class="tm-item">✓ Start at login</div>
+                <hr>
+                <div class="tm-item">Open Orrery</div>
+                <div class="tm-item">Quit Orrery</div>
+              </div>
+              <svg class="pointer" id="pointer" viewBox="0 0 16 24" aria-hidden="true"><path d="M1 1v19l5-5 4 8 3-1.5-4-7.5h7z"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lights -->
+    <section class="section-tight">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Status lights</span>
+          <h2>Read the list in one look</h2>
+          <p class="lead">Each session's second line is what it waits for, or the tool it is running right now and for how long, so you can tell moving from stuck.</p>
+        </div>
+        <div class="grid lights">
+          <div class="card reveal">
+            <span class="light waiting"></span>
+            <h3>Waiting</h3>
+            <p>For a permission, an answer or your next prompt. Listed first.</p>
+            <code class="line amber">Claude needs your permission to use Bash</code>
+          </div>
+          <div class="card reveal" data-delay="1">
+            <span class="light busy"></span>
+            <h3>Busy</h3>
+            <p>The latest tool call, from Claude or one of its agents.</p>
+            <code class="line">Editing src/…/rate_limit.rs · 12s</code>
+          </div>
+          <div class="card reveal" data-delay="2">
+            <span class="light busy"></span>
+            <h3>Stuck?</h3>
+            <p>One command for 10 minutes, or 5 minutes of silence, turns amber.</p>
+            <code class="line amber">quiet for 6 min — check terminal</code>
+          </div>
+          <div class="card reveal" data-delay="3">
+            <span class="light idle"></span>
+            <h3>Idle or ended</h3>
+            <p>Grey when the turn is done, a hollow ring once the session ends.</p>
+            <code class="line">fix the broken links on the pricing page</code>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tour -->
+    <section id="tour">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">A tour</span>
+          <h2>Pick a session. See everything it did.</h2>
+          <p class="lead">The real app, rendered from made-up sessions.</p>
+        </div>
+        <div class="tour reveal">
+          <div class="tabs" role="tablist" aria-label="Screens" id="tour-tabs">
+            <button role="tab" type="button" aria-selected="true" data-shot="conversation">Conversation</button>
+            <button role="tab" type="button" aria-selected="false" data-shot="agents">Agents</button>
+            <button role="tab" type="button" aria-selected="false" data-shot="files">Files</button>
+            <button role="tab" type="button" aria-selected="false" data-shot="search">Search</button>
+            <button role="tab" type="button" aria-selected="false" data-shot="hover">Details</button>
+          </div>
+          <div class="tour-body">
+            <div class="tour-frame">
+              <figure class="shot" data-shot="conversation"><img src="shots/conversation.webp" width="1000" height="700" loading="lazy" alt="Conversation tab: your prompts, Claude's final replies with Markdown formatting, the agents Claude started, and a pulsing 'Claude is working…'."></figure>
+              <figure class="shot" data-shot="agents"><img src="shots/agents.webp" width="1000" height="700" loading="lazy" alt="Agents tab: two agents, one finished and one running, with the Explore agent's prompt, report and follow-up open below."></figure>
+              <figure class="shot" data-shot="files"><img src="shots/files.webp" width="1000" height="700" loading="lazy" alt="Files tab: five changed files with edit counts, lines added and removed, and git status, and the selected file's edits as a diff."></figure>
+              <figure class="shot" data-shot="search"><img src="shots/search.webp" width="1000" height="700" loading="lazy" alt="Search: 'retry after' finds three matches in a prompt, an agent's prompt and a reply, with the words highlighted in amber."></figure>
+              <figure class="shot" data-shot="hover"><img src="shots/hover.webp" width="1000" height="700" loading="lazy" alt="Hovering a session shows the whole action, how long it has run, the agent and the prompt."></figure>
+            </div>
+            <div class="tour-notes">
+              <div class="note" data-shot="conversation"><h3>Conversation</h3><p>Your prompts and Claude's final reply of each turn, oldest first, with Markdown shown as formatting. Agents Claude started sit on the timeline; click one to open its thread.</p><p class="muted">Select any text, or right-click to copy a message or the whole conversation.</p></div>
+              <div class="note" data-shot="agents"><h3>Agents</h3><p>Every subagent the session started, running or finished. Open one to read the prompt it was given, each report it sent back, and Claude's follow-ups.</p></div>
+              <div class="note" data-shot="files"><h3>Files</h3><p>Every file the session changed with Edit or Write, from Claude and its agents: edits, lines added and removed, and whether git has it committed.</p><p class="muted">Below, the file's diff: this session's edits one by one, or <code>git diff</code>.</p></div>
+              <div class="note" data-shot="search"><h3>Search</h3><p>Every prompt, reply and agent thread from the last week, even sessions you cleared. Click a match to jump to it, highlighted.</p><p class="muted"><kbd>⌘F</kbd> to search, <kbd>Enter</kbd> for the next match.</p></div>
+              <div class="note" data-shot="hover"><h3>Details on hover</h3><p>Lines are cut to fit. Hover a session for the whole action, how long it has run, which agent is running it, and the prompt it is working on.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Notifications and tray -->
+    <section id="notifications" class="section-tight">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Notifications · tray</span>
+          <h2>It finds you, even with the window closed</h2>
+          <p class="lead">Orrery lives in the menu bar (or the Linux tray). The planet turns amber while a session waits, and the menu takes you straight to it.</p>
+        </div>
+        <div class="notify">
+          <div class="card reveal">
+            <h3>When it notifies</h3>
+            <table class="notify-table">
+              <tr><th>Claude asks for a permission</th><td>“Claude needs your permission to use Bash”</td></tr>
+              <tr><th>Claude asks you a question</th><td>“Claude has a question: …”</td></tr>
+              <tr><th>A turn ended a minute ago</th><td>“Claude is waiting for your input”</td></tr>
+            </table>
+            <p class="muted">Each one is titled with the session's folder and plays the system sound. Prompts you answer within a few seconds don't notify. Switch them off with the 🔔 button.</p>
+          </div>
+          <div class="card tray-card reveal" data-delay="1">
+            <div class="mini-menubar"><span class="mb-tray waiting"><svg viewBox="0 0 22 22" aria-hidden="true"><defs><mask id="tray-gap-2"><rect width="22" height="22" fill="#fff"/><circle cx="17.9" cy="8.2" r="3.2" fill="#000"/></mask></defs><circle cx="11" cy="11" r="3"/><ellipse cx="11" cy="11" rx="9.2" ry="4.3" transform="rotate(-25 11 11)" fill="none" stroke-width="1.6" mask="url(#tray-gap-2)"/><circle class="tray-planet" cx="16.07" cy="5.55" r="2.5"/></svg><b>2</b></span></div>
+            <div class="traymenu static">
+              <div class="tm-item"><i class="dot waiting"></i>checkout-web — waiting: Claude needs your permission…</div>
+              <div class="tm-item"><i class="dot waiting"></i>infra — waiting: Claude has a question: …</div>
+              <div class="tm-item"><i class="dot hollow"></i>weather-api — busy</div>
+              <div class="tm-item"><i class="dot hollow"></i>mobile-app — quiet — check terminal</div>
+              <hr>
+              <div class="tm-item">✓ Start at login</div>
+              <hr>
+              <div class="tm-item">Open Orrery</div>
+              <div class="tm-item">Quit Orrery</div>
+            </div>
+            <p class="muted">Closing the window keeps Orrery in the tray. Tick <b>Start at login</b> and it is always there.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section-tight">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">How it works</span>
+          <h2>Claude Code's own hooks, and a log on your disk</h2>
+        </div>
+        <div class="loop reveal">
+          <div class="loop-thread" aria-hidden="true"></div>
+          <div class="card">
+            <span class="step">01 · hooks</span>
+            <h3>One click to set up</h3>
+            <p>Orrery adds nine hooks to <code>~/.claude/settings.json</code>, after backing it up. Your other hooks stay as they are.</p>
+          </div>
+          <div class="card">
+            <span class="step">02 · emit</span>
+            <h3>A line per event</h3>
+            <p>Each hook appends one line to a log and exits. Hooks run async, so Claude never waits on them.</p>
+          </div>
+          <div class="card">
+            <span class="step">03 · panel</span>
+            <h3>The window reads it</h3>
+            <p>Sessions from before you opened it show up too. One copy runs at a time; closing the window hides it.</p>
+          </div>
+          <div class="card">
+            <span class="step">04 · privacy</span>
+            <h3>Stays yours</h3>
+            <p>The log is readable only by you and kept a week. It keeps what a tool did, never a command's output, plus the text of Edit and Write calls for the Files tab.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Install -->
+    <section id="install">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Install</span>
+          <h2>One command, one click.</h2>
+          <p class="lead">Ready-built for macOS (Apple silicon and Intel) and Linux x86_64.</p>
+        </div>
+        <div class="install">
+          <div class="card reveal">
+            <h3>1 · Install Orrery</h3>
+            <div class="cmd">
+              <code>brew install josemartins-ptc/tap/orrery</code>
+              <button class="copy" type="button" data-copy="brew install josemartins-ptc/tap/orrery">Copy</button>
+            </div>
+            <p class="muted">No Homebrew? This installs to <code>~/.local/bin</code>:</p>
+            <div class="cmd">
+              <code>curl -fsSL https://raw.githubusercontent.com/Josemartins-ptc/homebrew-tap/main/install.sh | sh</code>
+              <button class="copy" type="button" data-copy="curl -fsSL https://raw.githubusercontent.com/Josemartins-ptc/homebrew-tap/main/install.sh | sh">Copy</button>
+            </div>
+          </div>
+          <div class="card reveal" data-delay="1">
+            <h3>2 · Run it and add the hooks</h3>
+            <div class="cmd">
+              <code>orrery</code>
+              <button class="copy" type="button" data-copy="orrery">Copy</button>
+            </div>
+            <ol>
+              <li>Click <b>Install hooks</b> in the banner. The header then shows <code>hooks ✓</code>.</li>
+              <li>Start a new Claude Code session: it appears in the list.</li>
+              <li>Allow notifications when macOS asks.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="card update reveal" id="update">
+          <h3>Already installed? Update</h3>
+          <div class="cmd">
+            <code>brew upgrade orrery</code>
+            <button class="copy" type="button" data-copy="brew upgrade orrery">Copy</button>
+          </div>
+          <p class="muted">Then run <code>orrery</code>: the new version replaces the running one. Linux needs glibc 2.35 or newer (Ubuntu 22.04, Debian 12, Fedora 36). <a href="https://github.com/Josemartins-ptc/homebrew-tap#readme">More in the README</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© <span data-year>2026</span> noshio</span>
+      <span><a href="../">noshio</a> · <a href="../ariadne/">Ariadne</a> · <a href="https://github.com/Josemartins-ptc/homebrew-tap">GitHub</a></span>
+    </div>
+  </footer>
+
+  <script src="../assets/site.js?v=ca4b87633a"></script>
+  <script src="demo.js?v=8331168874"></script>
+  <script src="tour.js?v=cd13475c16"></script>
+</body>
+</html>

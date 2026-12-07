@@ -1,4 +1,4 @@
-// "Watch a minute": a replica of Orrery with made-up sessions. One session stops for a
+// "Watch a minute": a replica of Orrery with example sessions. One session stops for a
 // permission, the tray turns amber, a notification arrives, and the tray menu opens it.
 (() => {
   const stage = document.getElementById("stage");
